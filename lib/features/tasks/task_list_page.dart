@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:saf/saf.dart';
 import 'package:todo_txt/todo_txt.dart';
 import 'saf_bindings.dart';
@@ -103,6 +104,24 @@ class _TaskListPageState extends State<TaskListPage>
       }
     } catch (_) {}
     _refresh();
+  }
+
+  Future<void> _showAboutDialog() async {
+    final info = await PackageInfo.fromPlatform();
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('To-Dart-TXT'),
+        content: Text('Version ${info.version}'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _showStorageInfo() async {
@@ -600,6 +619,7 @@ class _TaskListPageState extends State<TaskListPage>
             const VerticalDivider(),
             _viewMenu(),
             _sortMenu(),
+            _tool(Icons.info_outline, 'About', _showAboutDialog),
             const Spacer(),
             Text('${visible.length}/${tasks.length} tasks',
                 style: TextStyle(
@@ -650,6 +670,8 @@ class _TaskListPageState extends State<TaskListPage>
                       await _undo();
                     case 'storage':
                       await _showStorageInfo();
+                    case 'about':
+                      await _showAboutDialog();
                     case 'dates':
                       setState(() => _showDates = !_showDates);
                     case 'priorities':
@@ -699,6 +721,9 @@ class _TaskListPageState extends State<TaskListPage>
                       value: 'tags',
                       checked: _showTags,
                       child: const Text('Show tags')),
+                  const PopupMenuDivider(),
+                  const PopupMenuItem(
+                      value: 'about', child: Text('About…')),
                 ],
               ),
             ],

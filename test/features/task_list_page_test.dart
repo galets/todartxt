@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:todart_txt/features/tasks/task_list_page.dart';
 import 'package:todart_txt/features/tasks/task_repository.dart';
 import 'package:todart_txt/main.dart';
@@ -337,5 +338,51 @@ void main() {
     await flushSaves(tester);
     expect(repo.tasks.first.completed, isTrue);
     expect(File(repo.path!).readAsStringSync(), contains('x '));
+  });
+
+  testWidgets('wide toolbar About button shows product name and version',
+      (tester) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'To-Dart-TXT',
+      packageName: 'todart_txt',
+      version: '1.3.2',
+      buildNumber: '28',
+      buildSignature: '',
+    );
+    final repo = await loadedRepo(tester, 'Buy milk\n');
+    await pumpPage(tester, repo);
+    await tester.tap(find.byTooltip('About'));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('To-Dart-TXT'), findsOneWidget);
+    expect(find.text('Version 1.3.2'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('narrow overflow menu About item shows product name and version',
+      (tester) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'To-Dart-TXT',
+      packageName: 'todart_txt',
+      version: '1.3.2',
+      buildNumber: '28',
+      buildSignature: '',
+    );
+    final repo = await loadedRepo(tester, 'Buy milk\n');
+    await pumpPage(tester, repo);
+    tester.view.physicalSize = const Size(500, 800);
+    await settle(tester);
+    await tester.tap(find.byTooltip('More actions'));
+    await settle(tester);
+    await tester.tap(find.text('About…'));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('To-Dart-TXT'), findsOneWidget);
+    expect(find.text('Version 1.3.2'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await settle(tester);
+    expect(find.byType(AlertDialog), findsNothing);
   });
 }
