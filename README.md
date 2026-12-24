@@ -24,20 +24,20 @@ api_key: <shared secret>
 log_level: warning  # debug | info | warning | error, logged to stderr
 ```
 
-See `doc/GATEFILE.md` for the backend design.
+See `docs/GATEFILE.md` for the backend design.
 
 ## Key Features
 
 * **Full todo.txt syntax** — priorities `(A)-(Z)`, `x` completed + dates,
   `@context`, `+project`, `key:value` incl. `due:YYYY-MM-DD`.
 * **Single-window task UI** — toolbar (Search, Add/Edit/Delete/Complete,
-  Priority +/-, Undo, Save, Storage, View, Sort, counter), sidebar filters
+  Priority +/-, Undo, Storage, View, Sort, counter), sidebar filters
   (`All / Due / Contexts / Projects / Priorities / Complete`),
   rich rows (priority badge, tappable `@`/`+` pills, strikethrough done).
 * **Filter, search, sort** — live substring search + sidebar; sort by
   `priority (default) / date / project`, completed-last toggle.
 * **Safe local storage** — atomic tmp+rename writes, symlink-preserving,
-  autosave on pause/hide, manual `Ctrl+S`, undo history, sample `todo.txt` included.
+  automatic save on every mutation, undo history, sample `todo.txt` included.
 * **Android SAF backend** — `ACTION_OPEN_DOCUMENT` picker, URI persisted in
   `SharedPreferences`, works with ownCloud/Nextcloud, Drive, local files.
 
@@ -66,10 +66,10 @@ x 2026-09-20 Buy milk +chores @errands
 
 ## Docs
 
-* `doc/USER-interface.md` — UI spec
-* `doc/SPECS.md` — platform + logging spec
-* `doc/STORAGE-access-framework.md` — SAF / ownCloud design
-* `doc/ANDROID.md`, `doc/BUILD.md` — build notes
+* `docs/USER-interface.md` — UI spec
+* `docs/SPECS.md` — platform + logging spec
+* `docs/STORAGE-access-framework.md` — SAF / ownCloud design
+* `docs/ANDROID.md`, `docs/BUILD.md` — build notes
 
 ## License
 

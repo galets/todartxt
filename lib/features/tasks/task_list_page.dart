@@ -26,7 +26,7 @@ class _Filter {
 
 enum _SortMode { none, priority, date, project }
 
-/// Desktop-style Todo.txt client per doc/USER-interface.md.
+/// Desktop-style Todo.txt client per docs/USER-interface.md.
 /// Presentation-focused: filters/sorting/highlighting work in-memory.
 class TaskListPage extends StatefulWidget {
   final TaskRepository repository;

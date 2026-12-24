@@ -44,14 +44,13 @@ Wide (desktop) — left to right:
 6.  **Complete** (checkmark): marks selected task completed via `repository.toggleCompleted()`. Disabled when nothing selected; no-op if already completed.
 7.  **Undo**: calls `repository.undo()`. Disabled when `!canUndo`.
 8.  Vertical divider.
-9.  **Save** (disk): calls `repository.save()` (also `Ctrl+S` via `CallbackShortcuts`). Toast/errors swallowed; refreshes UI.
-9b. **Storage location** (folder icon, tooltip `Storage location`): shows dialog with current `todo.txt` path + `Choose file` button. Opens SAF file picker (`ACTION_OPEN_DOCUMENT` via `Saf().pickFile()`, so Drive, ownCloud/Nextcloud and local storage all stay visible — the old folder picker `ACTION_OPEN_DOCUMENT_TREE` hid ownCloud); persists URI in `SharedPreferences` (`todo_txt_saf_uri`), loads via `SafTodoStorage`, shows `SnackBar` with new URI. On narrow screens also under **More actions → Storage location…**.
+9.  **Storage location** (folder icon, tooltip `Storage location`): shows dialog with current `todo.txt` path + `Choose file` button. Opens SAF file picker (`ACTION_OPEN_DOCUMENT` via `Saf().pickFile()`, so Drive, ownCloud/Nextcloud and local storage all stay visible — the old folder picker `ACTION_OPEN_DOCUMENT_TREE` hid ownCloud); persists URI in `SharedPreferences` (`todo_txt_saf_uri`), loads via `SafTodoStorage`, shows `SnackBar` with new URI. On narrow screens also under **More actions → Storage location…**.
 10. Vertical divider.
 11. **View** (eye icon, `PopupMenuButton`): checkable toggles `Show dates` (default on), `Show priorities` (default on), `Show tags` (default on). Hidden tokens are skipped in `_highlight()`.
 12. **Sort** (sort icon, `PopupMenuButton<_SortMode>`): `none`, `priority` (default), `date`, `project`. Completed tasks always sink to bottom (`completedLast` comparator); then priority string compare / first `YYYY-MM-DD` in text (`9999-99-99` fallback) / first project (`~~~` fallback for none).
 13. **Counter** (right-aligned): `${visible.length}/${tasks.length} tasks`, 12pt gray.
 
-Narrow (Android/phone) — single compact row: **Filters** (menu icon, opens drawer) | **Search toggle** (`Search (/)`, expands a full-width `Search…` field in a second row only when tapped) | spacer | short counter (`visible/total`) | **Add** | **Sort** | **More actions** (`PopupMenuButton`: Edit/Delete/Complete/Undo when applicable, Save, checkable Show dates/priorities/tags). Inline search field is hidden until toggled so the bar never overflows.
+Narrow (Android/phone) — single compact row: **Filters** (menu icon, opens drawer) | **Search toggle** (`Search (/)`, expands a full-width `Search…` field in a second row only when tapped) | spacer | short counter (`visible/total`) | **Add** | **Sort** | **More actions** (`PopupMenuButton`: Edit/Delete/Complete/Undo when applicable, checkable Show dates/priorities/tags). Inline search field is hidden until toggled so the bar never overflows.
 
 ### C. Sidebar / Filter Panel
 
@@ -90,7 +89,7 @@ Parser/engine is the `todo_txt` package (`Task.fromText` / `Task.toText`), not h
 
 *   Priority, completion (`x ` + dates), `@context`, `+project`, `key:value` are derived from `Task` fields; `Due` filter and date sort additionally regex raw text (`due:\S+`, `\d{4}-\d{2}-\d{2}`).
 
-User interactions (all in-memory + `TaskRepository`, persisted on save):
+User interactions (all persisted automatically on every mutation via `TaskRepository`):
 
 1.  **Single click:** selects task (blue highlight; enables Edit/Delete/Complete).
 2.  **Double click:** opens `AlertDialog` (`Add task` / `Edit task`) with a `TextField` (hint `(A) Call mom +Family @phone due:2023-05-01`), `Cancel`/`Save`; Save parses via `Task.fromText` and calls `repository.add` / `repository.update`.
@@ -108,4 +107,4 @@ User interactions (all in-memory + `TaskRepository`, persisted on save):
 1.  **Load:** CLI path → `TaskRepository.load(path)` → `Task.fromText` per line → `TaskListPage`.
 2.  **Derive:** `_contexts` / `_projects` / `_priorities` sets + per-filter counts computed from `repository.tasks` on each build.
 3.  **Filter/sort/search:** `_visibleIndices` (filter → search → sort with completed-last) → `ListView`.
-4.  **Mutate:** dialog/checkbox/toolbar → `repository.add/update/removeAt/toggleCompleted/undo` → `setState` refresh → explicit or auto `save()`.
+4.  **Mutate:** dialog/checkbox/toolbar → `repository.add/update/removeAt/toggleCompleted/undo` → automatic `save()` → `setState` refresh.

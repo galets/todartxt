@@ -106,7 +106,7 @@ Future<String> effectiveTodoPath(
 bool isGatefilePath(String path) =>
     path.startsWith('gatefile://') || path.startsWith('gatefiles://');
 
-/// Map `gatefile(s)://host...` to `http(s)://host...` per doc/GATEFILE.md.
+/// Map `gatefile(s)://host...` to `http(s)://host...` per docs/GATEFILE.md.
 Uri gatefileEndpointUri(String path) {
   if (path.startsWith('gatefile://')) {
     return Uri.parse('http://${path.substring('gatefile://'.length)}');

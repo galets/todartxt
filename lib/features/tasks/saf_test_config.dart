@@ -5,7 +5,7 @@
 /// Points at the ownCloud DocumentsProvider (`com.owncloud.android`,
 /// authority `org.owncloud.documents`, verified installed on emulator-5554);
 /// Google Drive is not usable there (no sign-in). See
-/// `doc/STORAGE-access-framework.md` §5.
+/// `docs/STORAGE-access-framework.md` §5.
 ///
 /// Resolution order in the smoke test (all without picker UI):
 /// 1. a persisted URI grant whose URI starts with [kTestProviderPrefix]

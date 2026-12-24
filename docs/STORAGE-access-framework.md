@@ -61,7 +61,7 @@ string for `writeAll()`).
   4. Writes while offline update the mirror + set `dirty` flag; on
      reconnect, prompt (see §4 dialog 4) before pushing.
 - No background sync daemon in v1; sync on launch, on resume
-  (`didChangeAppLifecycleState`), on explicit Save/Refresh.
+  (`didChangeAppLifecycleState`), on mutation or explicit Refresh.
 
 ## 3. Concurrency and updates
 
@@ -132,7 +132,7 @@ so tests must degrade gracefully.
   - Existing `defaultTodoPathAsync` / `effectiveTodoPath` tests unchanged.
 - **Manual integration on emulator-5554:**
   1. `adb install -r build/app/outputs/flutter-apk/app-release.apk`
-  2. Launch → pick `todo.txt` from Drive via SAF → edit → Save → verify on
+  2. Launch → pick `todo.txt` from Drive via SAF → edit (auto-saved) → verify on
      second machine / Drive web.
   3. Airplane-mode test: load cached copy, edit offline, reconnect, push prompt.
   4. Conflict test: modify same file from Drive web, then save from app →
